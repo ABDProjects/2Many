@@ -55,20 +55,24 @@
   
   .navbar {
     position: sticky;
-    top: 25px;
-    margin: 25px;
-    border-radius: 25px;
+    top: 16px;
+    width: min(1200px, calc(100% - 40px));
+    margin: 16px auto;
+    border-radius: 20px;
     z-index: 50;
     background: rgba(255,255,255,0.7);
     backdrop-filter: blur(15px);
-    border: 1px inset rgba(0,0,0,0.05);
+    border: 1px solid rgba(15,23,42,0.08);
+    box-shadow: 0 12px 36px rgba(15,23,42,0.06);
   }
   
   .nav-content {
-    display: flex;
-    justify-content: space-between;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    padding: 15px 0;
+    gap: 24px;
+    padding: 12px 24px;
   }
   
   .logo {
@@ -77,20 +81,92 @@
     font-weight: 800;
   }
 
+  .logo {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.35rem;
+    letter-spacing: -0.04em;
+    justify-self: start;
+  }
+
+  .sign-in-button {
+    border: 1px solid #172033;
+    border-radius: 999px;
+    padding: 9px 17px;
+    background: #172033;
+    color: #fff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .auth-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid rgba(15,23,42,0.1);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.9);
+  }
+
+  .auth-button {
+    font: inherit;
+  }
+
+  .sign-up-button {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 9px 15px;
+    background: transparent;
+    color: #475569;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .sign-up-button:hover {
+    background: #f1f5f9;
+    color: #172033;
+  }
+
+  .sign-in-button:hover {
+    background: #303b50;
+    border-color: #303b50;
+  }
+
+  .sign-in-button:focus-visible,
+  .sign-up-button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(124,58,237,0.4);
+    outline-offset: 3px;
+  }
+
   nav {
     display: flex;
-    gap: 24px;
+    justify-self: center;
+    align-items: center;
+    gap: 6px;
   }
   
   nav a {
+    border-radius: 999px;
+    padding: 8px 13px;
     text-decoration: none;
     color: var(--muted);
+    font-size: 0.92rem;
     font-weight: 500;
-    transition: 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease;
   }
   
   nav a:hover {
-    color: var(--primary);
+    color: var(--text);
+    background: rgba(15,23,42,0.05);
   }
   
   .hero {
@@ -292,7 +368,10 @@
   /* MOBILE */
 
   @media (max-width: 768px) {
-    nav { display: none; }
+    .navbar { width: calc(100% - 28px); top: 12px; margin: 12px auto; }
+    .nav-content { gap: 14px; padding: 11px 16px; }
+    nav { gap: 2px; }
+    nav a { padding: 7px 10px; font-size: 0.84rem; }
   
     .hero {
       padding: 90px 0;
@@ -304,13 +383,22 @@
       gap: 10px;
     }
 
+  }
+
+  @media (max-width: 600px) {
     .nav-content {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 15px 0;
-      }
-      
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "brand auth" "nav nav";
+      gap: 8px 12px;
+      padding: 11px 14px 10px;
+    }
+
+    .logo { grid-area: brand; font-size: 1.15rem; }
+    nav { grid-area: nav; }
+    .auth-actions { grid-area: auth; }
+    nav a { padding: 6px 12px; }
+    .sign-in-button { padding: 8px 12px; font-size: 0.8rem; }
+    .sign-up-button { padding: 8px 11px; font-size: 0.8rem; }
   }
 
   .footer-content a {
